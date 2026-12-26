@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#e53955" />
+  <title>Chitra Nama — Step-by-Step Sketch & Tracing Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Splash Screen -->
+  <section id="splashScreen" class="splash">
+    <div class="splash-card">
+      <div class="logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+          <rect x="6" y="6" width="52" height="52" rx="16" fill="#fff1f3" stroke="#e53955" stroke-width="2.5"/>
+          <path d="M22 44L41 25L45 29L26 48H22V44Z" fill="#e53955"/>
+          <path d="M39 23L43 19C44.1 17.9 45.9 17.9 47 19L49 21C50.1 22.1 50.1 23.9 49 25L45 29L39 23Z" fill="#f7c948"/>
+          <path d="M16 20H32M16 28H26M16 36H20" stroke="#17191f" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>Chitra Nama</h1>
+      <p>Step-by-Step Pencil Sketch &amp; Camera Tracing Studio</p>
+      <button id="openStudioBtn" class="btn primary wide">Open Studio</button>
+    </div>
+  </section>
+
+  <!-- Main App Shell -->
+  <div id="appShell" class="app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Chitra Nama</span>
+      </div>
+      <span class="pill">Offline Ready</span>
+    </header>
+
+    <!-- View 1: Home / Studio -->
+    <main id="view-home" class="view active">
+      <div class="hero-card red" id="homeCreateBtn">
+        <div class="hero-copy">
+          <h2>Create from Photo</h2>
+          <p>Grid &amp; Steps 1–6 drawing guide</p>
+          <span class="circle-arrow">→</span>
+        </div>
+        <div class="hero-preview">
+          <canvas id="homeAnimCanvas" width="220" height="220"></canvas>
+          <span id="homeAnimLabel" class="step-badge">Step 1</span>
+        </div>
+      </div>
+
+      <div class="hero-card gold" id="homeCameraBtn">
+        <div class="hero-copy dark">
+          <h2>Draw with Camera</h2>
+          <p>Overlay, opacity, torch &amp; lock</p>
+          <span class="circle-arrow dark">→</span>
+        </div>
+        <div class="hero-icon" aria-hidden="true">📷</div>
+      </div>
+
+      <section class="card">
+        <div class="section-head">
+          <h3>Starter Portraits</h3>
+          <label class="btn small primary">
+            Upload Photo
+            <input id="homeUploadInput" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+        <div id="templateRow" class="template-row"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h3>Recent Saved Sessions</h3>
+          <button id="clearHistoryBtn" class="btn small ghost" type="button">Clear</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <!-- View 2: Grid & Steps Guide -->
+    <main id="view-steps" class="view">
+      <section class="card">
+        <div class="section-head">
+          <strong id="stepHeading">Step 1 of 6</strong>
+          <span id="stepSubtitle" class="muted">Draw Your Grid</span>
+        </div>
+        <div class="progress-track">
+          <div id="stepProgress" class="progress-fill"></div>
+        </div>
+        <div class="canvas-wrap light">
+          <canvas id="stepCanvas" width="600" height="800"></canvas>
+        </div>
+        <div id="stepInstruction" class="tip-box">
+          Copy the same grid lightly onto your drawing paper. Use the A/B/C and 1/2/3 labels to mark where features sit.
+        </div>
+
+        <div class="step-pills" id="stepPills"></div>
+
+        <div class="row">
+          <button id="prevStepBtn" class="btn" type="button">← Prev</button>
+          <button id="nextStepBtn" class="btn primary" type="button">Next →</button>
+          <button id="downloadStepBtn" class="btn" type="button">Download PNG</button>
+          <button id="saveSessionBtn" class="btn" type="button">Save Session</button>
+          <button id="traceFromStepBtn" class="btn gold-btn" type="button">Trace in Camera →</button>
+        </div>
+      </section>
+
+      <!-- Dedicated Grid Toolbar -->
+      <section class="card">
+        <div class="section-head">
+          <strong>Grid Toolbar</strong>
+          <label class="btn small">
+            Change Photo
+            <input id="stepsUploadInput" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+        <div class="chip-row" id="gridSizeRow">
+          <button class="chip" data-grid="0" type="button">Off</button>
+          <button class="chip" data-grid="3" type="button">3×3</button>
+          <button class="chip active" data-grid="4" type="button">4×4</button>
+          <button class="chip" data-grid="6" type="button">6×6</button>
+          <button class="chip" data-grid="8" type="button">8×8</button>
+        </div>
+        <div class="row compact">
+          <button id="toggleLabelsBtn" class="btn small active-toggle" type="button">Labels A/1</button>
+          <button id="toggleDiagBtn" class="btn small" type="button">Diagonals (X)</button>
+          <div class="color-dots" id="gridColorRow">
+            <button class="dot-btn active" data-color="#2563eb" style="background:#2563eb" aria-label="Blue grid" type="button"></button>
+            <button class="dot-btn" data-color="#e53955" style="background:#e53955" aria-label="Coral grid" type="button"></button>
+            <button class="dot-btn" data-color="#17191f" style="background:#17191f" aria-label="Black grid" type="button"></button>
+            <button class="dot-btn" data-color="#ffffff" style="background:#ffffff" aria-label="White grid" type="button"></button>
+          </div>
+        </div>
+        <label class="slider-label">
+          <span>Grid Opacity</span>
+          <span id="gridAlphaVal">65%</span>
+        </label>
+        <input id="gridAlphaSlider" type="range" min="0.1" max="1" step="0.05" value="0.65" />
+
+        <div class="divider"></div>
+        <div class="row compact">
+          <button id="toggleCircleBtn" class="btn small" type="button">Manual Circle Guide: OFF</button>
+          <button id="circleTiltMinus" class="btn small hidden" type="button">Tilt −5°</button>
+          <button id="circleTiltPlus" class="btn small hidden" type="button">Tilt +5°</button>
+          <button id="circleResetBtn" class="btn small hidden" type="button">Reset Circle</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- View 3: Draw with Camera -->
+    <main id="view-camera" class="view">
+      <section class="card camera-card">
+        <div class="stage" id="cameraStage">
+          <div id="lightboxBg" class="lightbox-bg bg-grid"></div>
+          <video id="cameraVideo" playsinline autoplay muted></video>
+          <canvas id="cameraOverlay" width="600" height="800"></canvas>
+          <div id="cameraStatus" class="stage-status">Lightbox mode ready. Tap Start Camera for live view.</div>
+          <button id="exitFocusBtn" class="focus-exit hidden" type="button">Exit Focus</button>
+        </div>
+
+        <div class="cam-controls" id="camControls">
+          <div class="row compact">
+            <button id="startCamBtn" class="btn primary small" type="button">Start Camera</button>
+            <button id="bgModeBtn" class="btn small" type="button">BG: Grid</button>
+            <button id="torchBtn" class="btn small" type="button">Torch: OFF</button>
+            <button id="lockBtn" class="btn small" type="button">Lock: OFF</button>
+          </div>
+
+          <div class="row compact">
+            <button id="camGridBtn" class="btn small active-toggle" type="button">Grid: ON</button>
+            <button id="flipBtn" class="btn small" type="button">Flip H</button>
+            <button id="resetTransformBtn" class="btn small" type="button">Reset</button>
+            <button id="focusBtn" class="btn small" type="button">Focus Mode</button>
+          </div>
+
+          <label class="slider-label">
+            <span>Overlay Opacity</span>
+            <span id="camOpacityVal">50%</span>
+          </label>
+          <div class="opacity-row">
+            <input id="camOpacitySlider" type="range" min="0.05" max="1" step="0.05" value="0.5" />
+            <button class="chip preset-op" data-op="0.25" type="button">25%</button>
+            <button class="chip preset-op" data-op="0.5" type="button">50%</button>
+            <button class="chip preset-op" data-op="0.75" type="button">75%</button>
+          </div>
+
+          <div class="step-pills small" id="camStepPills"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="home" type="button">
+        <span>🏠</span><small>Home</small>
+      </button>
+      <button class="nav-btn" data-view="steps" type="button">
+        <span>📐</span><small>Grid &amp; Steps</small>
+      </button>
+      <button class="nav-btn" data-view="camera" type="button">
+        <span>📷</span><small>Camera</small>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
